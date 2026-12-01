@@ -19,5 +19,9 @@ async function openPage() {
   document.write(new TextDecoder().decode(plain));
   document.close();
 }
-openPage().catch(() => {statusText.textContent = '无法打开。请检查链接是否完整，并用手机浏览器打开。';});
+function unlock() {
+  openPage().catch(() => {statusText.textContent = '无法打开。请检查链接是否完整，并用手机浏览器打开。';});
+}
+window.addEventListener('hashchange', unlock, {once:true});
+unlock();
 </script></body></html>
